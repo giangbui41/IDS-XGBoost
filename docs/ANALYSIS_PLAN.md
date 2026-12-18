@@ -71,3 +71,4 @@ FPR/FNR không phụ thuộc tỷ lệ lớp, nên đổi π không cần lấy 
 
 - 2026-12-08: bản nháp đầu.
 - 2026-12-16 (trước khi chạy, vẫn là bản nháp nên chưa tính là thay đổi sau chốt): thu hẹp phạm vi vì còn khoảng 5 ngày — K = 10/50/200 thay cho 6 mức; thêm baseline `target_only` nông làm so sánh chính; H4 chuyển thành tùy chọn/khám phá; thêm phân tích độ nhạy seed 45–51; Holm còn 6 phép mỗi họ. Chốt kế hoạch.
+- 2026-12-18 (sau khi chạy, không đổi phân tích): chỉ đổi nơi lưu trữ. Mọi lượt chạy, kể cả các lượt 3 seed nêu ở mục 2 (trước nằm trong `results_colab/`), được chuyển nguyên vẹn vào `results/runs/`; hash đã kiểm tra lại.

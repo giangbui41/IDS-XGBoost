@@ -24,7 +24,7 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m ids_xgb.validate_mapping                                # check feature-mapping distributions
 
 # Post-hoc analysis of saved predictions (no training); --out must be a new directory
-.\.venv\Scripts\python.exe scripts/analyze_predictions.py --run results_colab/runs/<E4-run> --run results_colab/runs/<E8-run> --baseline E4:target_only --out results/analysis/<name>
+.\.venv\Scripts\python.exe scripts/analyze_predictions.py --run results/runs/<E4-run> --run results/runs/<E8-run> --baseline E4:target_only --out results/analysis/<name>
 ```
 
 Skipped tests are the torch-dependent hybrid tests. Full E1–E6/E8 configs run seeds 42/43/44 and take many minutes; use `*_smoke.json` configs for integration checks. There is no linter configured.
@@ -43,6 +43,8 @@ Skipped tests are the torch-dependent hybrid tests. Full E1–E6/E8 configs run 
 - `cli.py` (`ids-xgb` entry point) holds older/standalone commands: `prepare-source`, `prepare-iot` (creates a *new* DEV/SUPPLEMENTARY split, optional `--deduplicate`), `audit`, `train`, `freeze`, `evaluate-final`, etc.
 
 ## Data and protocol invariants (do not break)
+
+- All run snapshots live in `results/runs/` (gitignored): the 3-seed Colab runs of 2026-10 and the 10-seed E4 / shallow-E8 runs of 2026-12, merged into one `results/registry.json` (see its `merge_notes`). Some 3-seed runs lack explanation/prediction files from an incomplete download; `analysis.py` skips and lists them. Analysis outputs are in `results/analysis/`.
 
 - Inputs in `data/processed/` (gitignored, not shipped): `cicids2017_balanced_77feats.csv`, `cleaned_data_sampled.csv`, `ciciot2023_dev.csv`, and `ciciot2023_supplementary_test.csv` (formerly `ciciot2023_final_test.csv`; the code expects the new name).
 - **E0–E6 and E8 must never read the SUPPLEMENTARY file.** It is not an independent holdout (it was studied in a prior project); call it SUPPLEMENTARY, never "final holdout".
